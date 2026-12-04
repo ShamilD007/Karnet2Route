@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Karnet2Route</title>
+  <meta name="description" content="Travel photography from Andalucía, the Swiss Alps and beyond. All images © Karnet2Route.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&family=Sacramento&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .gallery-item .placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 16px;
+      background: linear-gradient(135deg, #F3EFE9, #E8E0D5);
+    }
+    /* Watermark style - ready for real images */
+    .gallery-item .watermark {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      font-family: var(--font-script);
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      pointer-events: none;
+    }
+    .gallery-filter {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      justify-content: center;
+    }
+    .gallery-filter button {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    .gallery-filter button:hover,
+    .gallery-filter button.active {
+      background: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Karnet2Route">
+        <span class="logo-text">Karnet<span>2</span>Route</span>
+      </a>
+      
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <div class="nav-item">
+          <a href="index.html#destinations">Destinations <span class="chevron">▼</span></a>
+          <div class="dropdown">
+            <div class="dropdown-country">
+              <a href="blog.html#spain">Spain <span style="opacity:.6">›</span></a>
+              <ul class="dropdown-places">
+                <li><a href="posts/andalucia-overview.html">Andalucía Overview</a></li>
+                <li><a href="posts/cordoba.html">Córdoba</a></li>
+                <li><a href="posts/sevilla.html">Sevilla</a></li>
+                <li><a href="posts/cadiz.html">Cádiz</a></li>
+                <li><a href="posts/jerez.html">Jerez</a></li>
+                <li><a href="posts/white-villages.html">White Villages</a></li>
+                <li><a href="posts/ronda.html">Ronda</a></li>
+                <li><a href="posts/caminito-del-rey.html">Caminito del Rey</a></li>
+                <li><a href="posts/granada.html">Granada</a></li>
+                <li><a href="posts/madrid.html">Madrid</a></li>
+                <li><a href="posts/toledo.html">Toledo</a></li>
+                <li><a href="posts/segovia.html">Segovia</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-country">
+              <a href="blog.html#switzerland">Switzerland <span style="opacity:.6">›</span></a>
+              <ul class="dropdown-places">
+                <li><a href="posts/switzerland-overview.html">Switzerland Overview</a></li>
+                <li><a href="posts/zurich.html">Zurich</a></li>
+                <li><a href="posts/bern.html">Bern</a></li>
+                <li><a href="posts/lucerne.html">Lucerne</a></li>
+                <li><a href="posts/interlaken.html">Interlaken</a></li>
+                <li><a href="posts/lauterbrunnen.html">Lauterbrunnen</a></li>
+                <li><a href="posts/murren.html">Mürren</a></li>
+                <li><a href="posts/grindelwald.html">Grindelwald</a></li>
+                <li><a href="posts/schilthorn.html">Schilthorn</a></li>
+                <li><a href="posts/schynige-platte.html">Schynige Platte</a></li>
+                <li><a href="posts/jungfrau.html">Jungfraujoch</a></li>
+                <li><a href="posts/bernina-express.html">Bernina Express</a></li>
+                <li><a href="posts/aescher-appenzell.html">Aescher & Appenzell</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-country">
+              <a href="blog.html#italy">Italy <span style="opacity:.6">›</span></a>
+              <ul class="dropdown-places">
+                <li><a href="posts/italy-overview.html">Italy Overview</a></li>
+                <li><a href="posts/rome.html">Rome</a></li>
+                <li><a href="posts/naples.html">Naples</a></li>
+                <li><a href="posts/pompeii.html">Pompeii</a></li>
+                <li><a href="posts/amalfi.html">Amalfi Coast</a></li>
+                <li><a href="posts/capri.html">Capri</a></li>
+                <li><a href="posts/matera.html">Matera</a></li>
+                <li><a href="posts/alberobello.html">Alberobello</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-country">
+              <a href="blog.html#slovenia">Slovenia <span style="opacity:.6">›</span></a>
+              <ul class="dropdown-places">
+                <li><a href="posts/slovenia-overview.html">Slovenia Overview</a></li>
+                <li><a href="posts/ljubljana.html">Ljubljana</a></li>
+                <li><a href="posts/lake-bled.html">Lake Bled</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-country">
+              <a href="blog.html#bosnia">Bosnia <span style="opacity:.6">›</span></a>
+              <ul class="dropdown-places">
+                <li><a href="posts/bosnia-overview.html">Bosnia Overview</a></li>
+                <li><a href="posts/mostar.html">Mostar</a></li>
+                <li><a href="posts/blagaj.html">Blagaj</a></li>
+                <li><a href="posts/pocitelj.html">Počitelj</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <a href="gallery.html">Gallery</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+      
+      <button class="menu-toggle" aria-label="Menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 64px 0 40px;">
+    <div class="container">
+      <span class="hero-label">Photography</span>
+      <h1>Gallery</h1>
+      <p>Moments from the road. All images © Karnet2Route.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 12px;">
+    <div class="container">
+      
+      <div class="gallery-filter">
+        <button class="active">All</button>
+        <button>Spain</button>
+        <button>Switzerland</button>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Placeholders - replace with real images later -->
+        <div class="gallery-item">
+          <div class="placeholder">Córdoba — Mezquita arches<br><small>(photo coming soon)</small></div>
+          <span class="watermark">Karnet2Route</span>
+        </div>
+        <div class="gallery-item">
+          <div class="placeholder">Ronda — Puente Nuevo<br><small>(photo coming soon)</small></div>
+          <span class="watermark">Karnet2Route</span>
+        </div>
+        <div class="gallery-item">
+          <div class="placeholder">Caminito del Rey<br><small>(photo coming soon)</small></div>
+          <span class="watermark">Karnet2Route</span>
+        </div>
+        <div class="gallery-item">
+          <div class="placeholder">Bernina Express<br><small>(photo coming soon)</small></div>
+          <span class="watermark">Karnet2Route</span>
+        </div>
+        <div class="gallery-item">
+          <div class="placeholder">Andalucía white village<br><small>(photo coming soon)</small></div>
+          <span class="watermark">Karnet2Route</span>
+        </div>
+        <div class="gallery-item">
+          <div class="placeholder">Swiss Alps panorama<br><small>(photo coming soon)</small></div>
+          <span class="watermark">Karnet2Route</span>
+        </div>
+      </div>
+
+      <p style="text-align:center; margin-top:48px; color:var(--text-muted); font-size:0.95rem;">
+        Photos will be added here with watermarks.  
+        For now these are placeholders ready for your images.
+      </p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">Karnet<span>2</span>Route</div>
+          <p>We haven't been everywhere, but it's on our list.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="blog.html">All Stories</a>
+          <a href="index.html#destinations">Destinations</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://www.instagram.com/karnetderoute/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=100088446574377" target="_blank" rel="noopener">Facebook</a>
+          <a href="mailto:shamil.devanny@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Karnet2Route</span>
+        <span>Travel guides from real journeys</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
